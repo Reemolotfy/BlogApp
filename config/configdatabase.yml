@@ -1,0 +1,11 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV['DB_HOST'] || 'db' %>
+  username: <%= ENV['POSTGRES_USER'] || 'blog_user' %>
+  password: <%= ENV['POSTGRES_PASSWORD'] || 'password' %>
+  pool: 5
+
+development:
+  <<: *default
+  database: blog_development
